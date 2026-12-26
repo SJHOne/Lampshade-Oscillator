@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Lampshade Oscillator Manual</title>
+<style>
+@page { size: A4; margin: 17mm 17mm 18mm; @bottom-center { content: counter(page); font: 9pt "Segoe UI"; color: #6b6f68; } }
+@page cover { margin: 0; @bottom-center { content: none; } }
+* { box-sizing: border-box; } html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 10pt/1.44 "Segoe UI", sans-serif; color: #23261f; margin: 0; }
+.cover { page: cover; height: 296mm; background: #2a120b; color: #efe8d6; text-align: center; padding-top: 48mm; break-after: page; }
+.cover img { width: 92mm; } .cover h1 { font: 700 35pt Georgia, serif; margin: 16mm 0 2mm; color: #efe8d6; border: 0; break-before: auto; } .cover p { font-size: 13pt; margin: 2mm; color: #c9c5b3; }
+h1 { font: 700 22pt Georgia, serif; color: #6b2a17; break-before: page; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 1.2mm solid #c9973f; }
+h2 { font: 700 14pt Georgia, serif; color: #6b2a17; margin: 7mm 0 2mm; break-after: avoid; } h3 { font-size: 10.8pt; margin: 4.5mm 0 1mm; break-after: avoid; }
+p { margin: 0 0 2.4mm; orphans: 3; widows: 3; } li { margin-bottom: 1.1mm; } ul, ol { margin: 0 0 3mm; padding-left: 6mm; } li { break-inside: avoid; }
+b.k { background: #ebe4cf; border: .25mm solid #b5ad94; border-radius: 1mm; padding: 0 1.3mm; font-weight: 600; font-size: 9.3pt; white-space: nowrap; }
+figure { margin: 3mm 0 3mm; break-inside: avoid; } .pic { position: relative; line-height: 0; } .pic img { width: 100%; border-radius: 1.2mm; }
+.pic i { position: absolute; transform: translate(-50%,-50%); width: 4.7mm; height: 4.7mm; border-radius: 50%; background: #c8322b; border: .35mm solid #fff; color: #fff; font: 700 7.6pt/4mm "Segoe UI"; text-align: center; }
+figcaption { font-size: 9pt; color: #5d6158; margin-top: 1.5mm; line-height: 1.35; }
+.keys { display: flex; gap: 8mm; } .keys ol { flex: 1; font-size: 9.4pt; line-height: 1.38; list-style: none; padding: 0; margin: 0 0 2mm; } .keys li { padding-left: 7mm; position: relative; }
+.keys li::before { content: attr(data-n); position: absolute; left: 0; top: .3mm; width: 4.8mm; height: 4.8mm; border-radius: 50%; background: #c8322b; color: #fff; font: 700 8pt/4.8mm "Segoe UI"; text-align: center; }
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 4mm; font-size: 9.6pt; } td, th { text-align: left; vertical-align: top; padding: 1.3mm 2.5mm; border-bottom: .2mm solid #d3cfbf; } th { background: #6b2a17; color: #fff; } tr { break-inside: avoid; }
+.note { background: #f3eedd; border-left: 1.2mm solid #c9973f; padding: 2.2mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; } .note p:last-child { margin: 0; }
+h1.on { break-before: auto; margin-top: 7mm; } td:first-child { white-space: nowrap; } td.w { white-space: normal; }
+.toc { list-style: none; padding: 0; } .toc li { display: flex; margin: 0 0 1.6mm; } .toc a { color: inherit; text-decoration: none; } .toc .dots { flex: 1; border-bottom: .3mm dotted #999; margin: 0 2mm 1.4mm; } .toc .sub { padding-left: 7mm; font-size: 9.6pt; margin-bottom: .7mm; }
+.tight td, .tight th { padding-top: .5mm; padding-bottom: .5mm; }
+</style></head><body>
+
+<section class="cover"><img src="images/cover.jpg" alt="" style="width:160mm;border-radius:2mm"><h1>Lampshade Oscillator</h1><p>Manual</p><p style="margin-top:12mm;font-size:10.5pt">Strike a lampshade, take away the strike, and rebuild it on twelve oscillators.<br>In tribute to Delia Derbyshire</p></section>
+
+<h1 class="plain">Contents</h1>
+<contents></contents>
+
+<h1>Start here</h1>
+<p>In 1968 Delia Derbyshire of the BBC Radiophonic Workshop needed the sound of a desert for <i>Blue Veils and Golden Sands</i>. She struck a green enamel lampshade, recorded it, and faded it up into the ringing so that the strike was gone. Then she worked out the tones it was made of, took the twelve strongest, and rebuilt them on twelve oscillators.</p>
+<p>This instrument follows the same steps. You strike the shade in the window, or play it from a keyboard. You can take off the strike, turn the sound over, and fade twelve oscillators up and down in its place. There are seven other things to strike as well. No recordings are used. Every sound is calculated.</p>
+
+<h2>Installing</h2>
+<ol>
+<li>Close your music program.</li>
+<li>Copy the <b>Lampshade Oscillator.vst3</b> folder to <b>%LOCALAPPDATA%\Programs\Common\VST3</b>. Paste that line into the address bar of File Explorer to go there. Make the folder if it is missing.</li>
+<li>Start your music program. If the plugin is not listed, scan for plugins again.</li>
+</ol>
+<p>It needs 64-bit Windows 10 or later. The plugin is not digitally signed.</p>
+
+<h2>Hear something first</h2>
+<ol>
+<li>Put <b>Lampshade Oscillator</b> on an instrument track.</li>
+<li>Click on the rim of the shade. Listen until it has died away: that takes about ten seconds.</li>
+<li>Click in other places round the rim. The same tones come back in another balance.</li>
+<li>Choose <b>Without the strike</b> from the list at the top, and click again.</li>
+<li>Choose <b>Twelve oscillators</b>, and hold down a key near the middle of the keyboard. Move the twelve levels while it sounds.</li>
+</ol>
+<div class="note"><p><b>The shimmer comes from pairs.</b> A perfectly round shade would have one tone in each place. A real one is slightly out of round, so each tone splits into two, and the two beat against each other about three times a second.</p></div>
+
+<h1>The window</h1>
+<fig src="window" marks="367,40 675,38 846,43 902,43 1000,38 200,181 560,69 550,128 750,232 1020,235 360,275 400,362 764,336 764,388 950,336 950,388 172,430 440,424 910,424 225,542 640,542 930,542 130,674 480,674 925,674">The green shade, still ringing, with the oscillators at work.</fig>
+<ol class="key">
+<li><b>Presets:</b> sixteen starting points.</li>
+<li><b>Last key</b> played, or how hard you are about to strike.</li>
+<li><b>Help</b> opens this manual.</li>
+<li><b>About:</b> the dedication, the sources and the licence.</li>
+<li><b>Level</b> of what is ringing, before the treatments.</li>
+<li><b>The shade.</b> Click on it to strike it.</li>
+<li><b>Lamps:</b> how strong each oscillator is now.</li>
+<li><b>Twelve levels,</b> with their pitches in cycles a second.</li>
+<li><b>Oscillators:</b> loudness, fading and drift.</li>
+<li><b>Wave</b> of the oscillators.</li>
+<li><b>The beater,</b> and a small ring where it will strike.</li>
+<li><b>Cards 1 to 8:</b> sounds that you have kept.</li>
+<li><b>Play again</b> repeats the last strike.</li>
+<li><b>Keep this sound</b> puts it on the first empty card.</li>
+<li><b>Drag as WAV:</b> drag this label to a folder or a track.</li>
+<li><b>Save as WAV</b> asks where to put the file.</li>
+<li><b>What is struck,</b> and with what.</li>
+<li><b>The strike:</b> the knobs that shape it.</li>
+<li><b>The keys:</b> how they get their pitch, and the loudness.</li>
+<li><b>Razor blade.</b></li>
+<li><b>Ring modulator.</b></li>
+<li><b>Filter.</b></li>
+<li><b>Tape.</b></li>
+<li><b>Echo.</b></li>
+<li><b>Plate.</b></li>
+</ol>
+<ul>
+<li><b>Knobs and levels:</b> drag up or down. Knobs also take a typed number. Double-click to go back to the standard setting.</li>
+<li><b>Switches:</b> up is on.</li>
+<li><b>Size:</b> drag the bottom right corner. The window keeps its shape.</li>
+</ul>
+
+<h1>Step one: the strike</h1>
+<h2>With the mouse</h2>
+<ul>
+<li><b>Click</b> to strike it fairly hard.</li>
+<li><b>Softer or harder:</b> press, draw the beater back, and let go. Drawn back a little is soft, and far is hard. The top of the window says how hard.</li>
+</ul>
+<p>The mouse strikes a thing at its own pitch. <b>Play again</b> then does the same. After a key, <b>Play again</b> repeats that key.</p>
+
+<h2>Eight things to strike</h2>
+<fig src="things" wide="100">In the order of the list: green shade, white shade, wine glass, milk bottle; bell, brake drum, steel tube, steel sheet.</fig>
+<table class="tight"><tr><th>Thing</th><th>What it is like</th></tr>
+<tr><td>Green shade</td><td class="w"><b>Measured.</b> Sings, with a long shimmer</td></tr>
+<tr><td>White shade</td><td class="w"><b>Measured.</b> Twenty pairs of tones, crowded together, so it clangs</td></tr>
+<tr><td>Wine glass</td><td class="w">High and pure</td></tr>
+<tr><td>Milk bottle</td><td class="w">A short clink, with the note of the air inside</td></tr>
+<tr><td>Bell</td><td class="w">Tuned like a church bell, with a hum an octave down</td></tr>
+<tr><td>Brake drum</td><td class="w">Hard and short</td></tr>
+<tr><td>Steel tube</td><td class="w">Like a tubular bell. In the middle or near the end, some tones vanish</td></tr>
+<tr><td>Steel sheet</td><td class="w">Low, with many tones</td></tr></table>
+<p>The two shades follow measurements of real ones. The other six are worked out from the usual ratios for such shapes, and their decays and strengths are guesses.</p>
+
+<h2>Four beaters</h2>
+<p><b>Felt</b>, <b>rubber</b>, <b>wood</b> and <b>metal</b>, from dark to bright. Playing harder also makes any of them a little brighter.</p>
+
+<h2>The knobs</h2>
+<table class="tight"><tr><th>Knob</th><th>What it does</th></tr>
+<tr><td>Round</td><td class="w">Where it is struck, round the rim, or along the tube or sheet. Clicking sets this too. At 0 a round thing has both tones of every pair equally strong, so it shimmers most</td></tr>
+<tr><td>Edge</td><td class="w">How near the edge. Towards the middle there is more knock and less of the high ringing. This part is a guess, not a measurement</td></tr>
+<tr><td>Pitch</td><td class="w">Up or down, in semitones, for the mouse and the keys</td></tr>
+<tr><td>Ring</td><td class="w">How long it rings</td></tr>
+<tr><td>Shimmer</td><td class="w">How far out of round it is. More makes the pairs beat faster, and 0 stops them</td></tr>
+<tr><td>Knock</td><td class="w">The clatter at the very start</td></tr>
+<tr><td>Vary</td><td class="w">Makes each strike a little different in place, force and brightness. At 0, every repeat is the same</td></tr>
+<tr><td>Level</td><td class="w">How loud the strike is against the oscillators. At 0 only the oscillators are left</td></tr></table>
+<p>For <b>Ring</b>, <b>Shimmer</b> and <b>Knock</b>, 5 is as measured.</p>
+
+<h1 class="on">Step two: take away the strike</h1>
+<p>These are on the panel called <b>Razor blade</b>, and work on the struck sound. <b>Chop</b> cuts the oscillators too.</p>
+<ul>
+<li><b>Without the strike</b> cuts off the start of the tape, and fades up into the ringing. <b>Cut</b> is how much is taken off, and <b>Rise</b> how slowly the rest comes up. The remainder is turned up to make good what was lost.</li>
+<li><b>Turn over</b> plays it backwards, so that it swells and stops dead. A backwards sound is as long as the <b>Chop</b> length, or four seconds if <b>Chop</b> is off.</li>
+<li><b>Chop</b> cuts every note to the length in the list, in time with the song.</li>
+</ul>
+
+<h1 class="on">Step three: the twelve oscillators</h1>
+<p>Turn up the <b>Oscillators</b> knob to hear them. The instrument picks the twelve strongest tones of whatever you are striking and gives one to each oscillator, with its pitch written under its level.</p>
+<ul>
+<li><b>The levels:</b> in the middle, an oscillator is about as strong as its tone was in the strike. At the bottom it is off. They follow the thing, the beater and the place, so another strike gives another balance.</li>
+<li><b>Rise</b> and <b>Fall:</b> how slowly they fade up when a key goes down, and away when it is let go. After a click with the mouse, they rise, hold for four seconds and fall.</li>
+<li><b>Drift:</b> each level wanders by itself, as if twelve hands were on them. This is what makes the whoosh. At 0 they stand still. <b>Speed</b> is how quickly they move.</li>
+<li><b>Wave:</b> sine is a pure tone. Triangle and square add odd harmonics, which makes a brighter, more electronic sound.</li>
+</ul>
+<p>For the oscillators alone, turn the strike’s <b>Level</b> to 0. For a strike that melts into them, use both.</p>
+
+<h1 class="on">Playing it</h1>
+<ul>
+<li><b>In tune:</b> a struck thing has no single pitch, so the keys tune its strongest tone. The green shade’s is 433 cycles a second, close to the A above middle C.</li>
+<li><b>Copied on tape:</b> one strike, played at another speed for each key. Low notes are longer and darker, high ones shorter and brighter.</li>
+<li><b>Struck afresh:</b> a bigger or smaller one for each key, with the same decay and the same beater.</li>
+<li><b>Force:</b> playing harder strikes harder.</li>
+<li><b>Cut at release:</b> letting go of a key cuts everything. Switched off, the struck sound rings until it dies, and the oscillators fall.</li>
+<li><b>Pitch wheel:</b> a tone up or down. Up to twelve notes can sound at once.</li>
+</ul>
+
+<h1 class="on">The treatments</h1>
+<p>Each has its own switch. The sound goes through them in this order, except that the echo and the plate each take it straight from the tape.</p>
+<ul>
+<li><b>Ring modulator:</b> multiplies the sound by another tone. <b>Follows the key</b> keeps that tone in step with each note, at the <b>Ratio</b>. <b>Fixed</b> keeps it at one pitch, set by <b>Fixed at</b>.</li>
+<li><b>Filter:</b> <b>Low cut</b> takes away what is below it, and <b>High cut</b> what is above.</li>
+<li><b>Tape:</b> <b>Drive</b> records the sound too loud, which thickens it. <b>Wobble</b> is an unsteady machine.</li>
+<li><b>Echo:</b> repeats off tape, each duller than the last. <b>Step</b> keeps them in time with the song. On <b>Free</b>, <b>Time</b> sets the gap.</li>
+<li><b>Plate:</b> the reverberation of a big sheet of metal. <b>Length</b> is how long it lasts.</li>
+</ul>
+
+<h1 class="on">Keeping sounds</h1>
+<h2>The cards</h2>
+<ul>
+<li><b>Keep:</b> click an empty card, or press <b>Keep this sound</b>. The card holds every setting except <b>Output</b>, and the last key.</li>
+<li><b>Bring back:</b> click a full card. You hear it at once.</li>
+<li><b>Replace or clear:</b> right-click it.</li>
+</ul>
+<p>A card shows what was struck, with a red dot for the place. The cards are saved with your song. Bringing one back replaces the present settings, so keep those first if you want them.</p>
+<h2>As a sound file</h2>
+<p><b>Drag as WAV</b> and <b>Save as WAV</b> both make a file of one strike, with the present settings, until it has died away or 30 seconds have passed. It is in stereo, at 48,000 samples a second and 24 bits. Files that you drag away are also kept in <b>Documents\Lampshade Oscillator</b>.</p>
+<h2>In a song</h2>
+<p>Your song keeps the settings and can automate every knob, level and switch. Strikes with the mouse are not recorded: use keys for those.</p>
+
+<h1 class="on">Things to try</h1>
+<h2>The presets</h2>
+<table class="tight"><tr><th>Preset</th><th>What it shows</th></tr>
+<tr><td>Green shade, struck</td><td class="w">The shade with nothing added</td></tr>
+<tr><td>White shade, struck</td><td class="w">The other measured shade</td></tr>
+<tr><td>Green shade, soft felt</td><td class="w">Dark and round, with a little plate</td></tr>
+<tr><td>White shade, metal bar</td><td class="w">The brightest clang</td></tr>
+<tr><td>Without the strike</td><td class="w">Faded up into the ringing</td></tr>
+<tr><td>Turned over</td><td class="w">Swells that stop dead</td></tr>
+<tr><td>Twelve oscillators</td><td class="w">The oscillators alone, drifting. Hold a key</td></tr>
+<tr><td>Slow notes, without strikes</td><td class="w">For slow tunes</td></tr>
+<tr><td>Desert wind</td><td class="w">Distant strikes over the oscillators. Hold a key</td></tr>
+<tr><td>Wine glass, turning in the light</td><td class="w">A glass that keeps moving</td></tr>
+<tr><td>Milk bottles</td><td class="w">No two alike</td></tr>
+<tr><td>Bell, far away</td><td class="w">Across fields</td></tr>
+<tr><td>Brake drum</td><td class="w">Metal on metal, on overloaded tape</td></tr>
+<tr><td>Steel tube</td><td class="w">Echoes in time with the song</td></tr>
+<tr><td>Steel sheet, ring modulated</td><td class="w">Something large in a hangar</td></tr>
+<tr><td>Square waves from a bell</td><td class="w">A bell’s tones on brighter oscillators</td></tr></table>
+<p>A preset sets everything except <b>Output</b> and your cards.</p>
+<h2>A caravan</h2>
+<ol>
+<li>Choose <b>Desert wind</b>, and hold a low key for eight bars.</li>
+<li>On a second track, choose <b>Slow notes, without strikes</b>, and play a slow line of your own with long gaps.</li>
+<li>Bring single oscillators up and down by hand, and record the moves as automation.</li>
+</ol>
+<h2>The same strike, turned into itself</h2>
+<p>Put <b>Turned over</b> on one card and <b>Green shade, struck</b> on another. Drag both to a track as WAV files, the backwards one first, so that they meet at the strike.</p>
+
+<h1 class="on">How it works</h1>
+<p>A strike is kept as up to 112 separate tones, each with its own loudness and its own time to die away. Tape speed and turning over come from running through the strike’s own time faster, more slowly or backwards.</p>
+<p>The green shade was set by measuring a recording of one strike on a Coolicon shade, of the kind that WikiDelia names as hers. The white one came from a recording of more than twenty strikes on an INVAMEX enamel shade. Neither recording is in the plugin. After two seconds, the four strongest pairs of the green shade are within 4 dB of the measurement. These are other shades than hers, so this is not a copy of her sound.</p>
+<p>The six strongest pairs of the green shade make twelve tones, the same number as her oscillators. That may well be a coincidence.</p>
+
+<h2>Where this was learned</h2>
+<ul>
+<li><b>WikiDelia, Green Lampshade:</b> her own account, quoted by Brian Hodgson in <i>The Guardian</i>, and the search for the shade. wikidelia.net/wiki/Green_Lampshade</li>
+<li><b>WikiDelia, Blue Veils and Golden Sands:</b> how the piece was made. wikidelia.net/wiki/Blue_Veils_and_Golden_Sands</li>
+<li><b>Teresa Winter,</b> <i>Delia Derbyshire: Sound and Music for the BBC Radiophonic Workshop, 1962–1973</i>. PhD thesis, University of York, 2015. etheses.whiterose.ac.uk/11590</li>
+</ul>
+<p>The high, reedy tune in <i>Blue Veils and Golden Sands</i> was made in another way, and is not part of this instrument.</p>
+
+<h1 class="on">If something is wrong</h1>
+<table class="tight"><tr><th>What happens</th><th>What to look at</th></tr>
+<tr><td>No sound at all</td><td class="w">The strike’s <b>Level</b> and the <b>Oscillators</b> knob may both be at 0. Check <b>Output</b> too, and whether the track is switched on</td></tr>
+<tr><td>Keys do nothing</td><td class="w">Check the track’s MIDI input and its monitor or record button</td></tr>
+<tr><td>The levels do nothing</td><td class="w">They work the oscillators only. Turn up the <b>Oscillators</b> knob</td></tr>
+<tr><td>It begins too slowly</td><td class="w">Turn off <b>Without the strike</b>, or turn down either <b>Rise</b></td></tr>
+<tr><td>Notes pile up</td><td class="w">Turn on <b>Cut at release</b>, or turn down <b>Ring</b></td></tr>
+<tr><td>Help does nothing</td><td class="w">Windows needs a program that opens PDF files. The manual is inside the <b>Lampshade Oscillator.vst3</b> folder, in <b>Contents\Resources</b></td></tr></table>
+
+<h2 style="margin-top:4mm">Licence</h2>
+<p>Copyright © 2026 Stephen Hobley. Free software, with no warranty, under the GNU Affero General Public License, version 3. An independent tribute, not made or endorsed by the BBC.</p>
+</body></html>

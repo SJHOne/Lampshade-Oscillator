@@ -3,6 +3,7 @@
 #include <chrono>
 #include <cstdio>
 #include <functional>
+#include <string>
 using namespace lamp;
 using Sound = std::vector<double>;
 static int failures = 0;
@@ -39,6 +40,13 @@ int main()
         Settings s; s.strike.shimmer = 0; const auto z = run (3, s, once (own, s)); lo = 9; hi = 0; for (double t = 1; t < 1.7; t += 0.02) { const double v = rms (z, t, t + 0.03); lo = std::min (lo, v); hi = std::max (hi, v); } check (dB (hi / lo) < 4, "until Shimmer is turned down", dB (hi / lo));
         const auto t = twelve (dry.strike); check (std::abs (t[0].hertz - 144.44) < 0.1 && std::abs (t[11].hertz - 2926) < 0.1, "its twelve strongest are its six lowest pairs", t[11].hertz);
     }
+    {   // The gong and the cymbal: high tones that come late, and more of them for a hard blow.
+        const auto high = [&] (const Sound& y, double from, double to, double lo, double hi) { double v = 0; for (double f = lo; f < hi; f *= 1.003) v += std::pow (at (y, f, from, to), 2); return std::sqrt (v); };
+        for (int k : { 8, 9 }) { Settings s; s.strike.kind = k; s.strike.hard = .35; const double lo = k == 8 ? 1500 : 6000, hi = 2 * lo; const auto y = run (1.6, s, once (own, s)), hard = run (1.6, s, once (own, s, 1)), soft = run (1.6, s, once (own, s, .4)); const std::string n = thing (k).name;
+            const auto share = [&] (const Sound& z) { return dB (high (z, .3, .5, lo, hi) / rms (z, .3, .5)); }; check (share (hard) > share (soft) + 12, (n + ": a hard blow wakes the high tones, dB more").c_str(), share (hard) - share (soft));
+            check (high (y, .3, .4, lo, hi) / rms (y, .3, .4) > 1.1 * high (y, 0, .1, lo, hi) / rms (y, 0, .1), (n + ": they swell after the blow, times").c_str(), high (y, .3, .4, lo, hi) / rms (y, .3, .4) / (high (y, 0, .1, lo, hi) / rms (y, 0, .1))); }
+        Settings s; s.strike.kind = 8; const auto g = run (12, s, once (own, s)); check (at (g, 143.6, 9, 12) > .2 * at (g, 143.6, .5, 3.5), "the gong's deepest tone is still there after ten seconds, dB", dB (at (g, 143.6, 9, 12) / at (g, 143.6, .5, 3.5)));
+    }
     {   // Keys are in tune, both ways. Slowed tape lasts longer.
         for (bool tape : { true, false }) { Settings s; s.strike.tape = tape; const auto y = run (2, s, once (57, s)); check (at (y, 220 * 434.75 / 433.3, 0.2, 1.8) > 0.05 && at (y, 233, 0.2, 1.8) < 0.01, tape ? "a key plays it in tune, copied on tape" : "and struck afresh"); }
         const auto life = [&] (bool tape, double n) { Settings s; s.strike.tape = tape; const auto y = run (5, s, once (n, s)); return dB (rms (y, 1, 2) / rms (y, 4, 5)); }; check (life (true, 81) > 2.5 * life (true, 57) && std::abs (life (false, 81) - life (false, 57)) < 8, "a faster copy dies sooner, dB", life (true, 81) - life (true, 57));
@@ -73,6 +81,7 @@ int main()
     }
     {   // Cost: twelve notes with everything on.
         Engine e; e.prepare (48000); Settings s; s.strike.kind = 1; s.drive = s.wobble = s.echo = s.plate = 0.5; s.rebuilt = s.drift = 1; s.ring.on = s.filter.on = true; for (int i = 0; i < 12; ++i) e.on (50 + 3 * i, 1, s); const auto t0 = std::chrono::steady_clock::now(); double sum = 0; for (int i = 0; i < 96000; ++i) { s.bend = 1 + 1e-5 * (i % 1000); sum += e.next (s).left; } const double t = std::chrono::duration<double> (std::chrono::steady_clock::now() - t0).count() / 2; check (t < 0.25 && std::isfinite (sum), "share of one processor core for twelve notes", t);
+        { Engine c; c.prepare (48000); Settings q; q.strike.kind = 9; q.plate = .5; for (int i = 0; i < 12; ++i) c.on (50 + 3 * i, 1, q); const auto t1 = std::chrono::steady_clock::now(); double all = 0; for (int i = 0; i < 96000; ++i) { q.bend = 1 + 1e-5 * (i % 1000); all += c.next (q).left; } const double u = std::chrono::duration<double> (std::chrono::steady_clock::now() - t1).count() / 2; check (u < .35 && std::isfinite (all), "and for twelve cymbals", u); }
     }
     std::printf ("\n%d failure(s)\n", failures); return failures != 0;
 }

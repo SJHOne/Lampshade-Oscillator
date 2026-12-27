@@ -7,8 +7,8 @@ from pypdf import PdfReader
 here = os.path.dirname(os.path.abspath(__file__)); pictures = os.path.join(here, "images"); pdf = os.path.join(here, "Lampshade Oscillator Manual.pdf")
 if len(sys.argv) > 1:
     im = Image.open(os.path.join(sys.argv[1], "window.png")).convert("RGB"); im.thumbnail((2000, 2000), Image.LANCZOS); im.save(os.path.join(pictures, "window.jpg"), quality=88, optimize=True); im.crop((0, 82, 982, 576)).save(os.path.join(pictures, "cover.jpg"), quality=90)
-    sheet = Image.new("RGB", (1998, 512), "white")
-    for k in range(8): sheet.paste(Image.open(os.path.join(here, "..", "art", "images", "thing%d.jpg" % k)).crop((40, 24, 1040, 536)).resize((495, 253), Image.LANCZOS), (k % 4 * 501, k // 4 * 259))
+    sheet = Image.new("RGB", (2004, 415), "white")
+    for k in range(10): sheet.paste(Image.open(os.path.join(here, "..", "art", "images", "thing%d.jpg" % k)).crop((40, 24, 1040, 536)).resize((396, 203), Image.LANCZOS), (k % 5 * 402, k // 5 * 209))
     sheet.save(os.path.join(pictures, "things.jpg"), quality=90)
 browser = next(b for b in (r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe") if os.path.exists(b))
 

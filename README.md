@@ -9,13 +9,13 @@ Strike a lampshade, take away the strike, and rebuild it on twelve oscillators, 
 An early version. The plan is `IMPLEMENTATION_PLAN.md`.
 
 - **Strike it:** click on it, or play it from a keyboard. Where it is struck changes the balance of its tones.
-- **Eight things:** a green and a white enamel shade, both measured from real ones; and a wine glass, milk bottle, bell, brake drum, steel tube and steel sheet, worked out from their shapes. Four beaters, from felt to metal.
+- **Ten things:** a green and a white enamel shade, a gong and an orchestral cymbal, all measured from real ones; and a wine glass, milk bottle, bell, brake drum, steel tube and steel sheet, worked out from their shapes. Four beaters, from felt to metal.
 - **Take away the strike:** fade up into the ringing, or turn it over.
 - **Twelve oscillators** take the twelve strongest tones. Fade them by hand, or let them drift.
 - **Treatments:** ring modulator, filter, tape, echo and plate.
 - **Eight cards** keep whole sounds in the song. **Drag as WAV** takes one strike to a folder or a track.
 
-![The eight things to strike](manual/images/things.jpg)
+![The ten things to strike](manual/images/things.jpg)
 
 What she did is told at [WikiDelia](https://wikidelia.net/wiki/Green_Lampshade) and in [Teresa Winter's thesis](https://etheses.whiterose.ac.uk/11590/).
 

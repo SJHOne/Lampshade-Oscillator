@@ -93,8 +93,8 @@ h1.on { break-before: auto; margin-top: 7mm; } td:first-child { white-space: now
 </ul>
 <p>The mouse strikes a thing at its own pitch. <b>Play again</b> then does the same. After a key, <b>Play again</b> repeats that key.</p>
 
-<h2>Eight things to strike</h2>
-<fig src="things" wide="100">In the order of the list: green shade, white shade, wine glass, milk bottle; bell, brake drum, steel tube, steel sheet.</fig>
+<h2>Ten things to strike</h2>
+<fig src="things" wide="100">In the order of the list: green shade, white shade, wine glass, milk bottle, bell; brake drum, steel tube, steel sheet, gong, orchestral cymbal.</fig>
 <table class="tight"><tr><th>Thing</th><th>What it is like</th></tr>
 <tr><td>Green shade</td><td class="w"><b>Measured.</b> Sings, with a long shimmer</td></tr>
 <tr><td>White shade</td><td class="w"><b>Measured.</b> Twenty pairs of tones, crowded together, so it clangs</td></tr>
@@ -103,8 +103,11 @@ h1.on { break-before: auto; margin-top: 7mm; } td:first-child { white-space: now
 <tr><td>Bell</td><td class="w">Tuned like a church bell, with a hum an octave down</td></tr>
 <tr><td>Brake drum</td><td class="w">Hard and short</td></tr>
 <tr><td>Steel tube</td><td class="w">Like a tubular bell. In the middle or near the end, some tones vanish</td></tr>
-<tr><td>Steel sheet</td><td class="w">Low, with many tones</td></tr></table>
-<p>The two shades follow measurements of real ones. The other six are worked out from the usual ratios for such shapes, and their decays and strengths are guesses.</p>
+<tr><td>Steel sheet</td><td class="w">Low, with many tones</td></tr>
+<tr><td>Gong</td><td class="w"><b>Measured.</b> Deep, then brightening after the blow. Rings for half a minute</td></tr>
+<tr><td>Orchestral cymbal</td><td class="w"><b>Measured.</b> A single one, on a stand. A wash with a stick, and a swell with rubber</td></tr></table>
+<p>In a gong and a cymbal the low tones feed the high ones, so the sound opens out after it is struck: slowly with a soft beater, at once with metal. How hard you strike matters more here than on anything else. Struck softly they are dark, and struck hard they roar. On the gong’s middle the blow is deepest. On the cymbal, the edge is brightest.</p>
+<p>The two shades follow measurements of real ones, and so do the gong and the cymbal, octave by octave, though not tone by tone. The other six are worked out from the usual ratios for such shapes, and their decays and strengths are guesses.</p>
 
 <h2>Four beaters</h2>
 <p><b>Felt</b>, <b>rubber</b>, <b>wood</b> and <b>metal</b>, from dark to bright. Playing harder also makes any of them a little brighter.</p>
@@ -190,7 +193,12 @@ h1.on { break-before: auto; margin-top: 7mm; } td:first-child { white-space: now
 <tr><td>Brake drum</td><td class="w">Metal on metal, on overloaded tape</td></tr>
 <tr><td>Steel tube</td><td class="w">Echoes in time with the song</td></tr>
 <tr><td>Steel sheet, ring modulated</td><td class="w">Something large in a hangar</td></tr>
-<tr><td>Bell, melting into oscillators</td><td class="w">A struck bell, whose own tones carry on as oscillators. Hold a key</td></tr></table>
+<tr><td>Bell, melting into oscillators</td><td class="w">A struck bell, whose own tones carry on as oscillators. Hold a key</td></tr>
+<tr><td>Gong</td><td class="w">Rubber beater. Try it softly, then hard</td></tr>
+<tr><td>Great gong, slowed an octave</td><td class="w">A recording of it at half speed</td></tr>
+<tr><td>Cymbal, with a stick</td><td class="w">Bright from the start</td></tr>
+<tr><td>Cymbal, swelling</td><td class="w">Faded up over two seconds, like a roll with soft sticks</td></tr>
+<tr><td>Cymbal, turned over</td><td class="w">Rushes up and stops dead</td></tr></table>
 <p>A preset sets everything except <b>Output</b> and your cards.</p>
 <h2>A caravan</h2>
 <ol>
@@ -202,8 +210,8 @@ h1.on { break-before: auto; margin-top: 7mm; } td:first-child { white-space: now
 <p>Put <b>Turned over</b> on one card and <b>Green shade, struck</b> on another. Drag both to a track as WAV files, the backwards one first, so that they meet at the strike.</p>
 
 <h1 class="on">How it works</h1>
-<p>A strike is kept as up to 112 separate tones, each with its own loudness and its own time to die away. Tape speed and turning over come from running through the strike’s own time faster, more slowly or backwards.</p>
-<p>The green shade was set by measuring a recording of one strike on a Coolicon shade, of the kind that WikiDelia names as hers. The white one came from a recording of more than twenty strikes on an INVAMEX enamel shade. Neither recording is in the plugin. After two seconds, the four strongest pairs of the green shade are within 4 dB of the measurement. These are other shades than hers, so this is not a copy of her sound.</p>
+<p>A strike is kept as up to 384 separate tones, each with its own loudness and its own time to die away. Tape speed and turning over come from running through the strike’s own time faster, more slowly or backwards.</p>
+<p>The green shade was set by measuring a recording of one strike on a Coolicon shade, of the kind that WikiDelia names as hers. The white one came from a recording of more than twenty strikes on an INVAMEX enamel shade. The gong and the cymbal were set by measuring public domain recordings in the Versilian Community Sample Library. None of these recordings is in the plugin. After two seconds, the four strongest pairs of the green shade are within 4 dB of the measurement. These are other shades than hers, so this is not a copy of her sound.</p>
 <p>The six strongest pairs of the green shade make twelve tones, the same number as her oscillators. That may well be a coincidence.</p>
 
 <h2>Where this was learned</h2>

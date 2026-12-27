@@ -1,7 +1,9 @@
-The first release: strike a lampshade, take away the strike, and rebuild it on twelve oscillators, as Delia Derbyshire did for *Blue Veils and Golden Sands*. A VST3 instrument for 64-bit Windows.
+**New in 0.2.0:** a **gong** and an **orchestral cymbal**, both fitted to measurements of real ones. Their high tones swell up after the blow, and a harder blow wakes more of them. Five presets for them. Old songs sound the same, but if a song automates **Struck**, set those points again, as the list is longer.
+
+Strike a lampshade, take away the strike, and rebuild it on twelve oscillators, as Delia Derbyshire did for *Blue Veils and Golden Sands*. A VST3 instrument for 64-bit Windows.
 
 - Click on the shade to strike it, or play it from a keyboard
-- Eight things to strike, with four beaters. The green and the white shade follow measurements of real ones
+- Ten things to strike, with four beaters. The two shades, the gong and the cymbal follow measurements of real ones
 - Fade up into the ringing without the strike, or turn it over
 - Twelve oscillators on the twelve strongest tones, faded by hand or drifting by themselves
 - Ring modulator, filter, tape, echo and plate

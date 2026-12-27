@@ -1,4 +1,4 @@
-"""The bench: eight things to strike, four beaters, and a bank of twelve levels, above aluminium panels. Original work, of no maker's design.
+"""The bench: ten things to strike, four beaters, and a bank of twelve levels, above aluminium panels. Original work, of no maker's design.
 blender -b --factory-startup -P art/bench.py -- output_folder [quick] [bench|things|small]"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tools import *
@@ -58,6 +58,16 @@ def thing(k):
         tube = worn(material("tube", (.52, .53, .54), .3, 1), .22, 1.6, .55); block_ = wood("block", (.30, .17, .075), (.45, .28, .13), (3, 1), 0, .6); felt = material("felt", (.20, .035, .03), .95)
         for x in (CX - 124, CX + 124): block((.34, 1.1, .34), at(x, CY, Z + .17), block_, .03); block((.35, .8, .03), at(x, CY, Z + .355), felt, .01)
         o = lathe("tube", [(.20, 0, 0), (.21, .01, 0), (.21, 4.39, 0), (.20, 4.4, 0), (.165, 4.4, 0), (.165, 4.2, 0)], tube, at(CX - 220, CY, Z + .57), 96, lid=False); o.rotation_euler.y = math.radians(90)
+    elif k == 8:             # a gong, on its back, with its cord
+        dark_ = worn(material("patina", (.11, .060, .028), .42, .9), .25, 2.2, .5); bright = worn(material("bronze", (.60, .36, .13), .26, 1, rings=.10), .16, 2.4, .6); cord = material("cord", (.42, .06, .04), .85)
+        lathe("rim", [(1.16, 0, 0), (1.185, .04, 0), (1.18, .20, 0), (1.15, .25, 0), (1.08, .265, 0), (.92, .262, 0), (.90, .255, 0)], dark_, here(), 256, lid=False)
+        rows = [(.905, .256, 0)] + [(.90 - .02 * i, .262 + .004 * (i % 2), 0) for i in range(27)] + [(.355, .27, 0)]; lathe("face", rows, bright, here(), 256, lid=False)
+        lathe("boss", [(.36, .265, 0), (.335, .275, 0), (.32, .31, 0), (.29, .37, 0), (.22, .42, 0), (.12, .45, 0), (.004, .455, 0)], dark_, here(), 192)
+        for s in (-1, 1): a = math.radians(90 + 22 * s); bpy.ops.mesh.primitive_torus_add(location=(X(CX) + 1.13 * math.cos(a), Y(CY) + 1.13 * math.sin(a), Z + .20), major_radius=.10, minor_radius=.024, major_segments=64, minor_segments=10, rotation=(0, math.radians(75), a)); C.object.data.materials.append(cord)
+    elif k == 9:             # an orchestral cymbal on its stand, from above
+        brass_ = worn(material("cymbal", (.74, .52, .20), .24, 1, rings=.16), .14, 1.8, .7); felt = material("felt", (.62, .60, .54), .95)
+        rows = [(1.175, 0, 0), (1.185, .008, 0), (1.18, .018, 0)] + [(1.16 - .02 * i, .025 + .20 * (i / 40) ** 1.25 + .0035 * (i % 2), 0) for i in range(41)] + [(.345, .235, 0), (.325, .265, 0), (.29, .33, 0), (.22, .40, 0), (.12, .435, 0), (.05, .44, 0)]
+        lathe("cymbal", rows, brass_, here(.10), 288, lid=False); lathe("felt", [(.14, 0, 0), (.145, .04, 0), (.13, .075, 0), (.004, .08, 0)], felt, here(.53), 96); pin(.035, .24, steel, here(.72)); lathe("nut", [(.07, 0, 0), (.07, .05, 0), (.05, .08, 0), (.004, .085, 0)], steel, here(.61), 48); o = block((.36, .045, .09), here(.70), steel, .02); o.rotation_euler.z = .6
     else:                    # a steel sheet, hung by two holes, lying on battens
         sheet = worn(material("sheet", (.42, .43, .435), .34, 1, grain=(.5, 40)), .30, 1.1, .5); batten = wood("batten", (.055, .017, .007), (.12, .04, .016), (5, .5), .15, .35); twine = material("twine", (.52, .40, .22), .9)
         for x in (CX - 120, CX + 120): block((.18, 2.4, .2), at(x, CY, Z + .1), batten, .02)
@@ -111,7 +121,7 @@ if __name__ == "__main__":
     q = "quick" in sys.argv; n = 24 if q else 160; some = [a for a in ("bench", "things", "small") if a in sys.argv] or ["bench", "things", "small"]
     if "bench" in some: reset(W / 100, H / 100, W * 2, n); bench(); shoot("window", True)
     if "things" in some:
-        for k in range(8): look_at(0, 44, 540, 274, 540 if q else 1080, n); bench(); thing(k); shoot("thing%d" % k, True)
+        for k in ([int(a) for a in sys.argv if a.isdigit()] or range(10)): look_at(0, 44, 540, 274, 540 if q else 1080, n); bench(); thing(k); shoot("thing%d" % k, True)
     if "small" in some:
         for k in range(4): beater(k, n); shoot("beater%d" % k, True)
         cap(); shoot("cap", True)

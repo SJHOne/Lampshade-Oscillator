@@ -37,7 +37,7 @@ public:
     void on (double note, double hard, const Settings& s, double for_ = 0)
     {
         int best = 0; double least = 1e9; for (int i = 0; i < voices; ++i) { const auto& v = voice[(size_t) i]; const double much = v.sounding() ? v.loudness() + 1 / (1 + v.agedSeconds()) : -1; if (much < least) { least = much; best = i; } }
-        auto p = s.strike; double loud = 0.25 + 0.75 * hard / 0.8; p.hard = std::clamp (p.hard + 0.35 * (hard - 0.8), 0.0, 1.1);
+        auto p = s.strike; double loud = 0.25 + 0.75 * hard / 0.8; p.hard = std::clamp (p.hard + 0.35 * (hard - 0.8), 0.0, 1.1); if (thing (p.kind).shape == Shape::dish) p.force = std::clamp (p.hard + 1.2 * (hard - 0.8), 0.0, 1.0);
         if (s.vary > 0) { p.place += 0.10 * s.vary * chance.bell(); p.place -= std::floor (p.place); p.hard = std::clamp (p.hard + 0.10 * s.vary * chance.bell(), 0.0, 1.1); loud *= 1 + 0.12 * s.vary * chance.bell(); }
         const auto b = (size_t) best; voice[b].start (p, s.bank, ratioFor (note, s.strike), loud, rate, s.over, s.chop > 0 ? s.chop : 4, s.vary > 0 ? 7u * ++struckCount : 0u); held[b] = for_ > 0 ? -1 : (int) note; until[b] = for_ > 0 ? for_ * rate : -1; left[b] = s.chop > 0 && ! s.over ? s.chop * rate : -1; current = best;
     }

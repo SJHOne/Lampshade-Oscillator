@@ -35,7 +35,7 @@ if(LAMP_BUILD_PLUGIN)
   # The codes identify the plugin inside saved songs. Never change them.
   juce_add_plugin(LampshadeOscillator
     PRODUCT_NAME "Lampshade Oscillator"
-    COMPANY_NAME "Lampshade Oscillator Project"
+    COMPANY_NAME "Radiophonic Instruments"     # shared by all of them, so that hosts can list them together
     BUNDLE_ID "local.lampshadeoscillator.plugin"
     PLUGIN_MANUFACTURER_CODE Hlmp
     PLUGIN_CODE Lmp1
